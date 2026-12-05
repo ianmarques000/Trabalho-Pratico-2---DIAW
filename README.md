@@ -252,7 +252,7 @@ Em um servidor, defina `MONGODB_URI` (e `PORT`, se precisar) como variáveis de 
 | **Login** | **Cadastro de Cliente** |
 | ![Tela de Login](Sprint2/Prints/print-tela-login.PNG) | ![Tela de Cadastro](Sprint2/Prints/print-tela-cadastro.PNG) |
 | **Meu Cadastro (Cliente)** | **Lista de Clientes (Agente)** |
-| ![Tela Meu Cadastro](Sprint2/Prints/print-tela-meucadastro.PNG) | ![Tela Lista de Clientes](Sprint2\Prints\print-tela-listaclientes.PNG) |
+| ![Tela Meu Cadastro](Sprint2/Prints/print-tela-meucadastro.PNG) | ![Tela Lista de Clientes](Sprint2/Prints/print-tela-listaclientes.PNG) |
 
 ---
 
