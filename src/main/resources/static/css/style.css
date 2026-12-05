@@ -1,0 +1,70 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: #000;
+  background: #fff;
+  margin: 0;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #999;
+}
+
+.topo a { margin-left: 12px; }
+.marca { font-weight: bold; margin-left: 0 !important; }
+.quem { margin-left: 12px; }
+
+.conteudo {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.rodape {
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.card { border: 1px solid #999; padding: 16px; }
+
+label { display: block; margin: 8px 0; }
+input { display: block; width: 100%; box-sizing: border-box; padding: 4px; margin-top: 2px; font: inherit; }
+
+fieldset { margin: 0 0 12px; border: 1px solid #999; }
+
+.linha-rendimento {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.btn { font: inherit; padding: 4px 12px; cursor: pointer; text-decoration: none; color: #000; background: #eee; border: 1px solid #777; }
+.btn.perigo { color: #a00; }
+
+.link { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; color: #00e; text-decoration: underline; }
+.topo .link { margin-left: 12px; }
+
+form.inline { display: inline; }
+.acoes { margin-top: 12px; }
+.acoes > * { margin-right: 12px; }
+
+.aviso { padding: 8px; margin-bottom: 12px; border: 1px solid #999; }
+.aviso.erro { color: #a00; border-color: #a00; }
+.aviso.sucesso { color: #060; border-color: #060; }
+
+.nota { color: #555; font-size: 14px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px; border: 1px solid #999; }
+.num { text-align: right; }
+
+dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; }
+dt { font-weight: bold; }
+dd { margin: 0; }

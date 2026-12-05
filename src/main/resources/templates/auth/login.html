@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/base :: head('Entrar')}"></head>
+<body>
+<header th:replace="~{fragments/base :: topo}"></header>
+<main class="conteudo">
+  <div th:replace="~{fragments/base :: avisos}"></div>
+  <h1>Entrar</h1>
+  <form th:action="@{/login}" method="post" class="card form">
+    <label>E-mail
+      <input type="email" name="email" required autofocus>
+    </label>
+    <label>Senha
+      <input type="password" name="senha" required>
+    </label>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="nota">Ainda não tem conta? <a th:href="@{/clientes/novo}">Cadastre-se como cliente</a>.</p>
+  </form>
+</main>
+<footer th:replace="~{fragments/base :: rodape}"></footer>
+</body>
+</html>

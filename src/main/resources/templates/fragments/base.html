@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · Aluguel de Automóveis'">Aluguel de Automóveis</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="topo" th:fragment="topo">
+  <a class="marca" th:href="@{/}">Aluguel de Automóveis</a>
+  <nav>
+    <th:block th:if="${usuario != null}">
+      <a th:if="${usuario.cliente}" th:href="@{/clientes/{id}(id=${usuario.id})}">Meu cadastro</a>
+      <a th:if="${usuario.agente}" th:href="@{/clientes}">Clientes</a>
+      <span class="quem"><span th:text="${usuario.nome}">Nome</span> <small th:text="'(' + ${usuario.tipo} + ')'">(Tipo)</small></span>
+      <form th:action="@{/logout}" method="post" class="inline"><button class="link" type="submit">Sair</button></form>
+    </th:block>
+    <th:block th:if="${usuario == null}">
+      <a th:href="@{/login}">Entrar</a>
+      <a th:href="@{/clientes/novo}">Cadastrar-me</a>
+    </th:block>
+  </nav>
+</header>
+
+<div th:fragment="avisos">
+  <div class="aviso sucesso" th:if="${sucesso != null}" th:text="${sucesso}"></div>
+  <div class="aviso erro" role="alert" th:if="${erros != null and !erros.isEmpty()}">
+    <div th:each="m : ${erros}" th:text="${m}"></div>
+  </div>
+</div>
+
+<footer class="rodape" th:fragment="rodape">DIAW · Sprint 2</footer>
+
+</body>
+</html>
