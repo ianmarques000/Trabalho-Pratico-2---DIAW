@@ -279,8 +279,8 @@ Os testes usam JUnit 5 e Mockito e não precisam de banco. Hoje cobrem o `CpfUti
 ## 👥 Autores
 
 | Nome | GitHub |
-|---------|--------|----------|--------|
-| Ian Poty Arandu de Albuquerque Marques | [ianmarques000](https://github.com/ianmarques000)
+|------|--------|
+| Ian Poty Arandu de Albuquerque Marques | [ianmarques000](https://github.com/ianmarques000) |
 
 ---
 
