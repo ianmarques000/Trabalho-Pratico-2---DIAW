@@ -95,9 +95,17 @@ public class ClienteController {
     public String excluir(@AuthenticationPrincipal UsuarioAutenticado usuario,
                           @PathVariable String id,
                           Authentication authentication,
-                          HttpServletRequest request, HttpServletResponse response) {
-        service.excluir(usuario, id);
-
+                          HttpServletRequest request, HttpServletResponse response,
+                          RedirectAttributes redirect) {
+        try {
+            service.excluir(usuario, id);
+        } catch (ErroDeNegocio e) {
+            if (e.getStatus() != HttpStatus.CONFLICT) {
+                throw e;
+            }
+            redirect.addFlashAttribute("erros", e.getMensagens());
+            return "redirect:/clientes/" + id;
+        }
         new SecurityContextLogoutHandler().logout(request, response, authentication);
         return "redirect:/login";
     }

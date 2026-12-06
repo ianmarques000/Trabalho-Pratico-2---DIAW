@@ -14,4 +14,8 @@ public interface PedidoRepository extends MongoRepository<PedidoAluguel, String>
     List<PedidoAluguel> findByStatus(StatusPedido status, Sort sort);
 
     boolean existsByAutomovelIdAndStatusIn(String automovelId, Collection<StatusPedido> status);
+
+    boolean existsByClienteIdAndStatusIn(String clienteId, Collection<StatusPedido> status);
+
+    void deleteByClienteId(String clienteId);
 }

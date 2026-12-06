@@ -51,6 +51,7 @@ Como cliente, quero excluir meu cadastro, para encerrar meu uso do sistema.
 
 - CA1: o sistema pede confirmação antes de excluir.
 - CA2: após a exclusão, o cliente não consegue mais fazer login.
+- CA3: não é possível excluir o cadastro enquanto o cliente for proprietário de automóveis ou tiver pedidos em andamento (Em análise, Aprovado ou Contrato em execução).
 
 ### HU07 — Criar pedido de aluguel
 Como cliente, quero criar um pedido de aluguel escolhendo um automóvel e o período, para solicitar o aluguel e passar pela análise financeira.

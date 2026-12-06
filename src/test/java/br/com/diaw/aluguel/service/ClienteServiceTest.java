@@ -3,6 +3,8 @@ package br.com.diaw.aluguel.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -23,7 +25,9 @@ import br.com.diaw.aluguel.dto.RendimentoForm;
 import br.com.diaw.aluguel.exception.ErroDeNegocio;
 import br.com.diaw.aluguel.model.Cliente;
 import br.com.diaw.aluguel.model.Perfil;
+import br.com.diaw.aluguel.repository.AutomovelRepository;
 import br.com.diaw.aluguel.repository.ClienteRepository;
+import br.com.diaw.aluguel.repository.PedidoRepository;
 import br.com.diaw.aluguel.repository.UsuarioRepository;
 import br.com.diaw.aluguel.security.UsuarioAutenticado;
 
@@ -34,13 +38,15 @@ class ClienteServiceTest {
 
     @Mock ClienteRepository clienteRepository;
     @Mock UsuarioRepository usuarioRepository;
+    @Mock AutomovelRepository automovelRepository;
+    @Mock PedidoRepository pedidoRepository;
     @Mock PasswordEncoder encoder;
 
     ClienteService service;
 
     @BeforeEach
     void setUp() {
-        service = new ClienteService(clienteRepository, usuarioRepository, encoder);
+        service = new ClienteService(clienteRepository, usuarioRepository, automovelRepository, pedidoRepository, encoder);
     }
 
     private ClienteForm formValido() {
@@ -158,7 +164,36 @@ class ClienteServiceTest {
 
         service.excluir(cliente("1"), "1");
 
+        verify(pedidoRepository).deleteByClienteId("1");
         verify(clienteRepository).delete(c);
+    }
+
+    @Test
+    void naoExcluiClienteQueEProprietarioDeAutomoveis() {
+        Cliente c = new Cliente();
+        c.setId("1");
+        when(clienteRepository.findById("1")).thenReturn(Optional.of(c));
+        when(automovelRepository.existsByProprietarioId("1")).thenReturn(true);
+
+        ErroDeNegocio e = assertThrows(ErroDeNegocio.class, () -> service.excluir(cliente("1"), "1"));
+
+        assertEquals(HttpStatus.CONFLICT, e.getStatus());
+        verify(clienteRepository, never()).delete(any());
+        verify(pedidoRepository, never()).deleteByClienteId(any());
+    }
+
+    @Test
+    void naoExcluiClienteComPedidoEmAndamento() {
+        Cliente c = new Cliente();
+        c.setId("1");
+        when(clienteRepository.findById("1")).thenReturn(Optional.of(c));
+        when(pedidoRepository.existsByClienteIdAndStatusIn(eq("1"), anyCollection())).thenReturn(true);
+
+        ErroDeNegocio e = assertThrows(ErroDeNegocio.class, () -> service.excluir(cliente("1"), "1"));
+
+        assertEquals(HttpStatus.CONFLICT, e.getStatus());
+        verify(clienteRepository, never()).delete(any());
+        verify(pedidoRepository, never()).deleteByClienteId(any());
     }
 
     @Test

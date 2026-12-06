@@ -2,6 +2,7 @@ package br.com.diaw.aluguel.service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -15,6 +16,9 @@ import br.com.diaw.aluguel.dto.RendimentoForm;
 import br.com.diaw.aluguel.exception.ErroDeNegocio;
 import br.com.diaw.aluguel.model.Cliente;
 import br.com.diaw.aluguel.model.Rendimento;
+import br.com.diaw.aluguel.model.StatusPedido;
+import br.com.diaw.aluguel.repository.AutomovelRepository;
+import br.com.diaw.aluguel.repository.PedidoRepository;
 import br.com.diaw.aluguel.repository.ClienteRepository;
 import br.com.diaw.aluguel.repository.UsuarioRepository;
 import br.com.diaw.aluguel.security.UsuarioAutenticado;
@@ -27,13 +31,19 @@ public class ClienteService {
 
     private final ClienteRepository clienteRepository;
     private final UsuarioRepository usuarioRepository;
+    private final AutomovelRepository automovelRepository;
+    private final PedidoRepository pedidoRepository;
     private final PasswordEncoder passwordEncoder;
 
     public ClienteService(ClienteRepository clienteRepository,
                           UsuarioRepository usuarioRepository,
+                          AutomovelRepository automovelRepository,
+                          PedidoRepository pedidoRepository,
                           PasswordEncoder passwordEncoder) {
         this.clienteRepository = clienteRepository;
         this.usuarioRepository = usuarioRepository;
+        this.automovelRepository = automovelRepository;
+        this.pedidoRepository = pedidoRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -93,6 +103,17 @@ public class ClienteService {
         exigirAcessoProprio(solicitante, id);
         Cliente c = buscarOuFalhar(id);
 
+        if (automovelRepository.existsByProprietarioId(id)) {
+            throw new ErroDeNegocio(HttpStatus.CONFLICT,
+                "Você é proprietário de automóveis. Exclua ou transfira os automóveis antes de excluir o cadastro.");
+        }
+        if (pedidoRepository.existsByClienteIdAndStatusIn(id, EnumSet.of(
+                StatusPedido.EM_ANALISE, StatusPedido.APROVADO, StatusPedido.CONTRATO_EM_EXECUCAO))) {
+            throw new ErroDeNegocio(HttpStatus.CONFLICT,
+                "Você tem pedidos em andamento. Cancele-os ou aguarde a conclusão antes de excluir o cadastro.");
+        }
+        // restam apenas pedidos encerrados (cancelados/reprovados): saem junto, sem deixar órfãos
+        pedidoRepository.deleteByClienteId(id);
         clienteRepository.delete(c);
     }
 
