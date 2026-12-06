@@ -39,7 +39,7 @@
 * Repositório: [ianmarques000/Trabalho-Pratico-2---DIAW](https://github.com/ianmarques000/Trabalho-Pratico-2---DIAW)
 * Histórias de usuário: [Sprint1/historias_de_usuarios.md](./Sprint1/historias_de_usuarios.md)
 * Diagramas da Sprint 1: [Casos de Uso](./Sprint1/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png), [Classes](./Sprint1/Diagramas/Diagrama%20de%20Classes.png) e [Pacotes](./Sprint1/Diagramas/Diagrama%20de%20Pacotes.png)
-* Diagrama da Sprint 2: [Componentes](./Sprint2/Diagramas/Diagrama%20de%20Componentes.png)
+* Diagramas da Sprint 2 (revisados): [Casos de Uso](./Sprint2/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png), [Classes](./Sprint2/Diagramas/Diagrama%20de%20Classes.png), [Pacotes](./Sprint2/Diagramas/Diagrama%20de%20Pacotes.png) e [Componentes](./Sprint2/Diagramas/Diagrama%20de%20Componentes.png)
 * Diagramas finais (Sprint 3, revisados): [Casos de Uso](./Sprint3/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png), [Classes](./Sprint3/Diagramas/Diagrama%20de%20Classes.png), [Pacotes](./Sprint3/Diagramas/Diagrama%20de%20Pacotes.png) e [Componentes](./Sprint3/Diagramas/Diagrama%20de%20Componentes.png)
 * Demo online: ainda não existe deploy.
 
@@ -173,13 +173,31 @@ Os quatro diagramas foram revisados e agora refletem o código final.
 | **Pacotes** | **Componentes** |
 | <img src="./Sprint3/Diagramas/Diagrama%20de%20Pacotes.png" alt="Diagrama de Pacotes" width="400"> | <img src="./Sprint3/Diagramas/Diagrama%20de%20Componentes.png" alt="Diagrama de Componentes" width="400"> |
 
+### Diagramas da Sprint 2 (revisados)
+
+Os diagramas da Sprint 1 foram revisados para ficarem alinhados ao código entregue na Sprint 2 (clientes, login e MongoDB).
+
+| Casos de Uso | Classes |
+| :---: | :---: |
+| <img src="./Sprint2/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png" alt="Casos de Uso Sprint 2" width="400"> | <img src="./Sprint2/Diagramas/Diagrama%20de%20Classes.png" alt="Classes Sprint 2" width="400"> |
+| **Pacotes** | **Componentes** |
+| <img src="./Sprint2/Diagramas/Diagrama%20de%20Pacotes.png" alt="Pacotes Sprint 2" width="400"> | <img src="./Sprint2/Diagramas/Diagrama%20de%20Componentes.png" alt="Componentes Sprint 2" width="400"> |
+
+| Diagrama | Mudança da Sprint 1 para a Sprint 2 | Motivo |
+| :--- | :--- | :--- |
+| Casos de Uso | Incluído "Consultar clientes" (agente) | Lista de clientes somente leitura implementada na Sprint 2 |
+| Classes | `id` de `ObjectId` para `String`; `Rendimento.valor` de `double` para `BigDecimal` | Mapeamento do Spring Data e precisão com dinheiro |
+| Classes | Entrou o enum `Perfil`; `Usuario` ganhou `autenticar(senha, encoder)`, `getPerfil()` e `getTipo()`; `Cliente` ganhou `getRendaTotal()` | Login por perfil com senha em BCrypt e análise de renda |
+| Classes | `criarPedido()` e `avaliarPedido()` saíram de `Cliente` e `Agente` | Não fazem parte das classes implementadas; ficam para os services |
+| Pacotes | `model` virou um pacote só de usuários e tipos (mais o pacote `Aluguel` previsto); entraram `dto`, `exception`, `util`, `config` e `security` com as classes reais | Estrutura real do projeto Spring |
+
 ### Evolução dos diagramas entre as sprints
 
 | Diagrama | Sprint 1 | Sprint 2 | Sprint 3 (final) |
 | :--- | :--- | :--- | :--- |
-| Casos de Uso | [versão inicial](./Sprint1/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png) | sem alteração | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png) |
-| Classes | [versão inicial](./Sprint1/Diagramas/Diagrama%20de%20Classes.png) | sem alteração | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Classes.png) |
-| Pacotes | [versão inicial](./Sprint1/Diagramas/Diagrama%20de%20Pacotes.png) | sem alteração | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Pacotes.png) |
+| Casos de Uso | [versão inicial](./Sprint1/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png) | [revisado](./Sprint2/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png) | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Casos%20de%20Uso.png) |
+| Classes | [versão inicial](./Sprint1/Diagramas/Diagrama%20de%20Classes.png) | [revisado](./Sprint2/Diagramas/Diagrama%20de%20Classes.png) | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Classes.png) |
+| Pacotes | [versão inicial](./Sprint1/Diagramas/Diagrama%20de%20Pacotes.png) | [revisado](./Sprint2/Diagramas/Diagrama%20de%20Pacotes.png) | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Pacotes.png) |
 | Componentes | não existia | [versão inicial](./Sprint2/Diagramas/Diagrama%20de%20Componentes.png) (só clientes e login) | [revisado](./Sprint3/Diagramas/Diagrama%20de%20Componentes.png) |
 
 ### O que mudou dos diagramas da Sprint 1 para os finais
@@ -300,10 +318,12 @@ Em um servidor, defina `MONGODB_URI` (e `PORT`, se precisar) como variáveis de 
 │   ├── historias_de_usuarios.md
 │   └── Diagramas/                 # casos de uso, classes e pacotes (versão inicial)
 ├── Sprint2/
-│   ├── Diagramas/                 # componentes (versão inicial)
+│   ├── Diagramas/                 # casos de uso, classes e pacotes (revisados) e componentes (versão inicial)
+│   │   └── fontes/                # arquivos .svg editáveis dos diagramas revisados
 │   └── Prints/                    # capturas de tela da Sprint 2
 ├── Sprint3/
-│   └── Diagramas/                 # os quatro diagramas revisados (versão final)
+│   ├── Diagramas/                 # os quatro diagramas revisados (versão final)
+│   └── Prints/                    # capturas de tela da Sprint 3
 └── src/
     ├── main/
     │   ├── java/br/com/diaw/aluguel
