@@ -12,14 +12,20 @@
   <a class="marca" th:href="@{/}">Aluguel de Automóveis</a>
   <nav>
     <th:block th:if="${usuario != null}">
+      <a th:if="${usuario.cliente}" th:href="@{/pedidos}">Meus pedidos</a>
+      <a th:if="${usuario.agente}" th:href="@{/pedidos/pendentes}">Pendentes</a>
+      <a th:if="${usuario.agente}" th:href="@{/pedidos}">Pedidos</a>
+      <a th:href="@{/automoveis}">Automóveis</a>
       <a th:if="${usuario.cliente}" th:href="@{/clientes/{id}(id=${usuario.id})}">Meu cadastro</a>
       <a th:if="${usuario.agente}" th:href="@{/clientes}">Clientes</a>
+      <a th:if="${usuario.agente}" th:href="@{/agentes}">Agentes</a>
       <span class="quem"><span th:text="${usuario.nome}">Nome</span> <small th:text="'(' + ${usuario.tipo} + ')'">(Tipo)</small></span>
       <form th:action="@{/logout}" method="post" class="inline"><button class="link" type="submit">Sair</button></form>
     </th:block>
     <th:block th:if="${usuario == null}">
       <a th:href="@{/login}">Entrar</a>
       <a th:href="@{/clientes/novo}">Cadastrar-me</a>
+      <a th:href="@{/agentes/novo}">Sou agente</a>
     </th:block>
   </nav>
 </header>
@@ -31,7 +37,7 @@
   </div>
 </div>
 
-<footer class="rodape" th:fragment="rodape">DIAW · Sprint 2</footer>
+<footer class="rodape" th:fragment="rodape">DIAW · Sprint 3</footer>
 
 </body>
 </html>

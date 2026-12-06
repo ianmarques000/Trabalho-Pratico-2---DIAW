@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/base :: head('Pedido')}"></head>
+<body>
+<header th:replace="~{fragments/base :: topo}"></header>
+<main class="conteudo">
+  <div th:replace="~{fragments/base :: avisos}"></div>
+  <h1>Pedido de aluguel</h1>
+
+  <div class="card">
+    <dl>
+      <dt>Status</dt>
+      <dd><span class="status" th:classappend="${v.pedido.status.css}" th:text="${v.pedido.status.rotulo}">Em análise</span></dd>
+      <dt>Cliente</dt><dd th:text="${v.clienteNome}">Cliente</dd>
+      <dt>Automóvel</dt><dd th:text="${v.automovelDescricao}">Automóvel</dd>
+      <dt>Período</dt>
+      <dd th:text="${#temporals.format(v.pedido.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(v.pedido.dataFim, 'dd/MM/yyyy')}">período</dd>
+      <dt>Criado em</dt><dd th:text="${#temporals.format(v.pedido.dataCriacao, 'dd/MM/yyyy HH:mm')}">data</dd>
+    </dl>
+
+    <th:block th:if="${usuario.agente and v.cliente != null}">
+      <h2>Rendimentos do cliente</h2>
+      <p class="nota" th:if="${v.cliente.rendimentos.isEmpty()}">Nenhum vínculo informado.</p>
+      <table th:unless="${v.cliente.rendimentos.isEmpty()}">
+        <thead><tr><th>Entidade empregadora</th><th class="num">Rendimento</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${v.cliente.rendimentos}">
+            <td th:text="${r.entidadeEmpregadora}">Entidade</td>
+            <td class="num" th:text="'R$ ' + ${#numbers.formatDecimal(r.valor, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <th class="num" th:text="'R$ ' + ${#numbers.formatDecimal(v.rendaTotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</th>
+          </tr>
+        </tbody>
+      </table>
+    </th:block>
+
+    <h2>Avaliação financeira</h2>
+    <p class="nota" th:if="${v.pedido.avaliacao == null}">Ainda não avaliado.</p>
+    <div class="nota-box" th:if="${v.pedido.avaliacao != null}" th:with="av=${v.pedido.avaliacao}">
+      <p>
+        <strong th:text="${av.parecer.rotulo}">Aprovado</strong>
+        por <span th:text="${av.agenteNome}">Agente</span>
+        em <span th:text="${#temporals.format(av.dataAnalise, 'dd/MM/yyyy HH:mm')}">data</span>
+      </p>
+      <p th:if="${av.observacao != null and !av.observacao.isEmpty()}" th:text="${av.observacao}">Observação</p>
+    </div>
+
+    <th:block th:if="${v.pedido.contrato != null}">
+      <h2>Contrato de crédito</h2>
+      <dl>
+        <dt>Banco</dt><dd th:text="${v.pedido.contrato.bancoNome}">Banco</dd>
+        <dt>Valor financiado</dt>
+        <dd th:text="'R$ ' + ${#numbers.formatDecimal(v.pedido.contrato.valorFinanciado, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</dd>
+        <dt>Prazo</dt><dd th:text="${v.pedido.contrato.prazoMeses} + ' meses'">12 meses</dd>
+        <dt>Situação</dt><dd th:text="${v.pedido.contrato.situacao.rotulo}">Solicitado</dd>
+      </dl>
+    </th:block>
+
+    <div class="acoes" th:if="${usuario.cliente}">
+      <a class="btn" th:if="${v.pedido.editavel}" th:href="@{/pedidos/{id}/editar(id=${v.pedido.id})}">Editar</a>
+      <form th:if="${v.pedido.cancelavel}" th:action="@{/pedidos/{id}/cancelar(id=${v.pedido.id})}" method="post" class="inline"
+            onsubmit="return confirm('Cancelar este pedido?');">
+        <button class="btn perigo" type="submit">Cancelar pedido</button>
+      </form>
+      <a th:href="@{/pedidos}">← Meus pedidos</a>
+    </div>
+    <p th:if="${usuario.agente}">
+      <a th:href="@{/pedidos}">← Pedidos</a> ·
+      <a th:href="@{/pedidos/pendentes}">Pendentes</a>
+    </p>
+  </div>
+
+  <form class="card form" th:if="${usuario.agente and v.pedido.avaliavel}"
+        th:action="@{/pedidos/{id}/avaliacao(id=${v.pedido.id})}" method="post">
+    <h2>Registrar avaliação financeira</h2>
+    <label>Parecer
+      <select name="parecer" required>
+        <option value="">Selecione...</option>
+        <option value="APROVADO">Aprovado</option>
+        <option value="REPROVADO">Reprovado</option>
+      </select>
+    </label>
+    <label>Observação / justificativa (obrigatória se reprovar)
+      <textarea name="observacao" rows="3"></textarea>
+    </label>
+    <button class="btn" type="submit">Registrar avaliação</button>
+  </form>
+
+  <div class="card" th:if="${usuario.agente and v.pedido.executavel}">
+    <h2>Execução</h2>
+    <p>Pedido aprovado. Ao confirmar, o status passa para <strong>Contrato em execução</strong>.</p>
+    <form th:action="@{/pedidos/{id}/execucao(id=${v.pedido.id})}" method="post"
+          onsubmit="return confirm('Colocar o contrato em execução?');">
+      <button class="btn" type="submit">Colocar em execução</button>
+    </form>
+  </div>
+
+  <form class="card form" th:if="${usuario.banco and v.pedido.aceitaContrato}"
+        th:action="@{/pedidos/{id}/contrato(id=${v.pedido.id})}" method="post">
+    <h2 th:text="${v.pedido.contrato == null} ? 'Registrar contrato de crédito (opcional)' : 'Atualizar contrato de crédito'">Contrato de crédito</h2>
+    <label>Valor financiado (R$)
+      <input name="valorFinanciado" inputmode="decimal" required
+             th:value="${v.pedido.contrato != null} ? ${v.pedido.contrato.valorFinanciado.toPlainString()}">
+    </label>
+    <label>Prazo (meses)
+      <input name="prazoMeses" type="number" min="1" required
+             th:value="${v.pedido.contrato != null} ? ${v.pedido.contrato.prazoMeses}">
+    </label>
+    <label>Situação do crédito
+      <select name="situacao">
+        <option th:each="s : ${situacoes}" th:value="${s.name()}" th:text="${s.rotulo}"
+                th:selected="${v.pedido.contrato != null and v.pedido.contrato.situacao == s}">Solicitado</option>
+      </select>
+    </label>
+    <button class="btn" type="submit">Salvar contrato</button>
+  </form>
+</main>
+<footer th:replace="~{fragments/base :: rodape}"></footer>
+</body>
+</html>

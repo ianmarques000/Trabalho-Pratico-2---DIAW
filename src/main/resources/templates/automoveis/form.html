@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body>
+<header th:replace="~{fragments/base :: topo}"></header>
+<main class="conteudo">
+  <div th:replace="~{fragments/base :: avisos}"></div>
+  <h1 th:text="${titulo}">Novo automóvel</h1>
+
+  <form th:action="${editar} ? @{/automoveis/{id}(id=${automovelId})} : @{/automoveis}" method="post" class="card form"
+        id="form-automovel" th:attr="data-confirmar=${editar} ? 'Salvar as alterações deste automóvel?' : null">
+    <input type="hidden" name="_method" value="put" th:if="${editar}">
+    <label>Marca <input name="marca" th:value="${form.marca}" required></label>
+    <label>Modelo <input name="modelo" th:value="${form.modelo}" required></label>
+    <label>Ano <input name="ano" type="number" th:value="${form.ano}" min="1" required></label>
+    <label>Placa <input name="placa" th:value="${form.placa}" placeholder="ABC1D23" required></label>
+    <label>Matrícula / identificador <input name="matricula" th:value="${form.matricula}" required></label>
+
+    <label th:if="${usuario.agente}">Proprietário (cliente, empresa ou banco)
+      <select name="proprietarioId" required>
+        <option value="">Selecione...</option>
+        <option th:each="p : ${proprietarios}" th:value="${p.id}" th:text="${p.nome} + ' (' + ${p.tipo} + ')'"
+                th:selected="${p.id == form.proprietarioId}">Nome (Tipo)</option>
+      </select>
+    </label>
+    <p class="nota" th:if="${usuario.cliente}">O proprietário será você.</p>
+
+    <div class="acoes">
+      <button class="btn" type="submit" th:text="${editar} ? 'Salvar alterações' : 'Cadastrar'">Cadastrar</button>
+      <a th:href="${editar} ? @{/automoveis/{id}(id=${automovelId})} : @{/automoveis}">Cancelar</a>
+    </div>
+  </form>
+</main>
+<footer th:replace="~{fragments/base :: rodape}"></footer>
+<script th:src="@{/js/confirmar.js}"></script>
+</body>
+</html>

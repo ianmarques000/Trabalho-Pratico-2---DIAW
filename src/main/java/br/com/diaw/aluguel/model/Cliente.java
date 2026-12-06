@@ -27,6 +27,8 @@ public class Cliente extends Usuario {
     @Override
     public Perfil getPerfil() { return Perfil.CLIENTE; }
 
+
+
     public void adicionarRendimento(Rendimento rendimento) {
         if (rendimentos.size() >= MAX_RENDIMENTOS) {
             throw new IllegalStateException("Limite de " + MAX_RENDIMENTOS + " vínculos atingido.");

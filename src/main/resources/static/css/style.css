@@ -68,3 +68,15 @@ th, td { text-align: left; padding: 6px; border: 1px solid #999; }
 dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; }
 dt { font-weight: bold; }
 dd { margin: 0; }
+
+select, textarea { display: block; width: 100%; box-sizing: border-box; padding: 4px; margin-top: 2px; font: inherit; }
+
+.status { display: inline-block; padding: 1px 8px; border: 1px solid #777; font-size: 14px; }
+.status.em-analise { background: #fff4cc; }
+.status.aprovado { background: #d9f2d9; }
+.status.reprovado { background: #f6d6d6; }
+.status.cancelado { background: #e4e4e4; color: #555; }
+.status.contrato-em-execucao { background: #d6e6f8; }
+
+.card + .card { margin-top: 16px; }
+.nota-box { border-left: 3px solid #999; padding-left: 8px; margin: 4px 0; }

@@ -32,6 +32,19 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/clientes/*/editar").hasRole("CLIENTE")
                 .requestMatchers(HttpMethod.PUT, "/clientes/*").hasRole("CLIENTE")
                 .requestMatchers(HttpMethod.DELETE, "/clientes/*").hasRole("CLIENTE")
+
+                .requestMatchers(HttpMethod.GET, "/agentes/novo").permitAll()
+                .requestMatchers(HttpMethod.POST, "/agentes").permitAll()
+                .requestMatchers("/agentes", "/agentes/**").hasRole("AGENTE")
+
+                .requestMatchers(HttpMethod.GET, "/pedidos/novo").hasRole("CLIENTE")
+                .requestMatchers(HttpMethod.POST, "/pedidos").hasRole("CLIENTE")
+                .requestMatchers(HttpMethod.GET, "/pedidos/*/editar").hasRole("CLIENTE")
+                .requestMatchers(HttpMethod.PUT, "/pedidos/*").hasRole("CLIENTE")
+                .requestMatchers(HttpMethod.POST, "/pedidos/*/cancelar").hasRole("CLIENTE")
+                .requestMatchers(HttpMethod.GET, "/pedidos/pendentes").hasRole("AGENTE")
+                .requestMatchers(HttpMethod.POST, "/pedidos/*/avaliacao", "/pedidos/*/execucao",
+                    "/pedidos/*/contrato").hasRole("AGENTE")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")

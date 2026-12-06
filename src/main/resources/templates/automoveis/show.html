@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/base :: head('Automóvel')}"></head>
+<body>
+<header th:replace="~{fragments/base :: topo}"></header>
+<main class="conteudo">
+  <div th:replace="~{fragments/base :: avisos}"></div>
+  <h1 th:text="${v.automovel.marca} + ' ' + ${v.automovel.modelo}">Marca Modelo</h1>
+  <div class="card">
+    <dl>
+      <dt>Marca</dt><dd th:text="${v.automovel.marca}"></dd>
+      <dt>Modelo</dt><dd th:text="${v.automovel.modelo}"></dd>
+      <dt>Ano</dt><dd th:text="${v.automovel.ano}"></dd>
+      <dt>Placa</dt><dd th:text="${v.automovel.placa}"></dd>
+      <dt>Matrícula</dt><dd th:text="${v.automovel.matricula}"></dd>
+      <dt>Proprietário</dt><dd><span th:text="${v.proprietarioNome}">Dono</span> <small th:text="'(' + ${v.proprietarioTipo} + ')'">(Tipo)</small></dd>
+    </dl>
+    <div class="acoes">
+      <a class="btn" th:if="${usuario.cliente}" th:href="@{/pedidos/novo}">Pedir aluguel</a>
+      <th:block th:if="${v.podeEditar}">
+        <a class="btn" th:href="@{/automoveis/{id}/editar(id=${v.automovel.id})}">Editar</a>
+        <form th:action="@{/automoveis/{id}(id=${v.automovel.id})}" method="post" class="inline"
+              onsubmit="return confirm('Excluir este automóvel?');">
+          <input type="hidden" name="_method" value="delete">
+          <button class="btn perigo" type="submit">Excluir</button>
+        </form>
+      </th:block>
+      <a th:href="@{/automoveis}">← Voltar à lista</a>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/base :: rodape}"></footer>
+</body>
+</html>

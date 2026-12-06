@@ -9,6 +9,8 @@ public class Banco extends Agente {
 
     private String codigoBanco;
 
+
+
     public String getCodigoBanco() { return codigoBanco; }
     public void setCodigoBanco(String codigoBanco) { this.codigoBanco = codigoBanco; }
 }

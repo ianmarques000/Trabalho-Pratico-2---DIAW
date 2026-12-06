@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body>
+<header th:replace="~{fragments/base :: topo}"></header>
+<main class="conteudo">
+  <div th:replace="~{fragments/base :: avisos}"></div>
+  <h1 th:text="${titulo}">Novo pedido</h1>
+
+  <p class="nota" th:if="${automoveis.isEmpty()}">Nenhum automóvel cadastrado ainda. <a th:href="@{/automoveis/novo}">Cadastre um automóvel</a> primeiro.</p>
+
+  <form th:action="${editar} ? @{/pedidos/{id}(id=${pedidoId})} : @{/pedidos}" method="post" class="card form"
+        th:unless="${automoveis.isEmpty()}">
+    <input type="hidden" name="_method" value="put" th:if="${editar}">
+    <label>Automóvel
+      <select name="automovelId" required>
+        <option value="">Selecione...</option>
+        <option th:each="a : ${automoveis}" th:value="${a.id}" th:text="${a.descricao}"
+                th:selected="${a.id == form.automovelId}">Marca Modelo</option>
+      </select>
+    </label>
+    <label>Data inicial <input type="date" name="dataInicio" th:value="${form.dataInicio}" required></label>
+    <label>Data final <input type="date" name="dataFim" th:value="${form.dataFim}" required></label>
+    <p class="nota">O pedido é criado com status <strong>Em análise</strong>. Enquanto estiver assim, você pode editá-lo ou cancelá-lo.</p>
+    <div class="acoes">
+      <button class="btn" type="submit" th:text="${editar} ? 'Salvar alterações' : 'Enviar pedido'">Enviar pedido</button>
+      <a th:href="${editar} ? @{/pedidos/{id}(id=${pedidoId})} : @{/pedidos}">Cancelar</a>
+    </div>
+  </form>
+</main>
+<footer th:replace="~{fragments/base :: rodape}"></footer>
+</body>
+</html>

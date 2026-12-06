@@ -13,7 +13,7 @@
 
   <groupId>br.com.diaw</groupId>
   <artifactId>aluguel-automoveis</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <name>Sistema Web de Aluguel de Automóveis</name>
   <description>DIAW - Spring Boot, MongoDB, MVC (Thymeleaf)</description>
 

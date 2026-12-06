@@ -8,15 +8,24 @@
   <h1>Olá, <span th:text="${usuario.nome}">Usuário</span></h1>
 
   <th:block th:if="${usuario.cliente}">
-    <p>Você está logado como <strong>Cliente</strong>. Consulte ou atualize seu cadastro e rendimentos.</p>
-    <p><a class="btn" th:href="@{/clientes/{id}(id=${usuario.id})}">Ver meu cadastro</a></p>
+    <p>Você está logado como <strong>Cliente</strong>. Peça o aluguel de um automóvel, acompanhe o status dos seus pedidos e mantenha seu cadastro atualizado.</p>
+    <p class="acoes">
+      <a class="btn" th:href="@{/pedidos/novo}">Novo pedido</a>
+      <a class="btn" th:href="@{/pedidos}">Meus pedidos</a>
+      <a class="btn" th:href="@{/automoveis}">Automóveis</a>
+      <a class="btn" th:href="@{/clientes/{id}(id=${usuario.id})}">Meu cadastro</a>
+    </p>
   </th:block>
   <th:block th:if="${usuario.agente}">
-    <p>Você está logado como <strong>Agente (<span th:text="${usuario.tipo}">Banco</span>)</strong>. Consulte os clientes cadastrados.</p>
-    <p><a class="btn" th:href="@{/clientes}">Ver clientes</a></p>
+    <p>Você está logado como <strong>Agente (<span th:text="${usuario.tipo}">Banco</span>)</strong>. Analise os pedidos pendentes e registre a avaliação financeira.</p>
+    <p class="acoes">
+      <a class="btn" th:href="@{/pedidos/pendentes}">Pedidos pendentes</a>
+      <a class="btn" th:href="@{/pedidos}">Todos os pedidos</a>
+      <a class="btn" th:href="@{/automoveis}">Automóveis</a>
+      <a class="btn" th:href="@{/clientes}">Clientes</a>
+      <a class="btn" th:href="@{/agentes}">Agentes</a>
+    </p>
   </th:block>
-
-  <p class="nota">Pedidos de aluguel, automóveis e avaliações financeiras chegam nas próximas sprints.</p>
 </main>
 <footer th:replace="~{fragments/base :: rodape}"></footer>
 </body>

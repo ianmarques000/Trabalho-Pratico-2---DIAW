@@ -39,6 +39,7 @@ public class UsuarioAutenticado implements UserDetails, CredentialsContainer {
     public Perfil getPerfil() { return perfil; }
     public boolean isCliente() { return perfil == Perfil.CLIENTE; }
     public boolean isAgente() { return perfil == Perfil.AGENTE; }
+    public boolean isBanco() { return isAgente() && "Banco".equals(tipo); }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
